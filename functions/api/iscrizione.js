@@ -11,7 +11,7 @@ const LIMITI = {
   nome: 60, cognome: 60, luogoNascita: 80, indirizzo: 120, citta: 80, provincia: 40, cap: 10, paese: 60,
   salute: 1000, madre: 100, padre: 100, telefono1: 20, telefono2: 20, email: 120,
 };
-const GRUPPI = ['Radio Piccoli', 'Radio Medi', 'Radio Grandi'];
+const GRUPPI = ['Piccoli', 'Medi', 'Grandi'];
 const PAGAMENTI = ['Contanti', 'Bonifico'];
 
 const json = (obj, status = 200) =>
