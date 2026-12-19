@@ -1135,9 +1135,9 @@
   function buildReceipt(container, regId) {
     var box = el('div', 'receipt');
     box.appendChild(el('h4', '', '🧾 Hai già fatto il bonifico?'));
-    box.appendChild(el('p', '', 'Se vuoi, carica qui la ricevuta (foto o PDF): è facoltativo. Fallo prima di lasciare questa pagina.'));
+    box.appendChild(el('p', '', 'Carica qui la ricevuta (foto o PDF). Puoi caricare la ricevuta del bonifico (foto o PDF) anche in un secondo momento: ti basterà riaprire il sito dallo stesso dispositivo e browser e selezionare «Carica la ricevuta del bonifico», in fondo alla pagina, vicino  all\'Informativa privacy (a patto di non cancellare la pagina). In caso di iscrizione di più fratelli con un unico bonifico, carica la ricevuta solamente al termine dell\'ultima iscrizione. L\'importo e la causake del bonifico si aggiornano in automatico in base al numero di fratelli iscritti.'));
     var input = document.createElement('input'); input.type = 'file'; input.accept = 'image/*,application/pdf'; input.hidden = true; input.id = 'ricevuta-file';
-    var btn = el('button', 'btn secondary', 'Scegli la ricevuta'); btn.type = 'button';
+    var btn = el('button', 'btn secondary', 'Carica la ricevuta'); btn.type = 'button';
     btn.addEventListener('click', function () { input.click(); });
     var status = el('p', 'rc-status', ''); status.setAttribute('role', 'status');
     function set(msg, cls) { status.textContent = msg; status.className = 'rc-status' + (cls ? ' ' + cls : ''); }
