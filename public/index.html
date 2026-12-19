@@ -139,7 +139,8 @@
   .actions { display: grid; gap: 12px; max-width: 380px; margin: 0 auto; }
   .small-note { color: var(--muted); font-size: .88rem; margin: 16px auto 0; max-width: 420px; }
   .success .price, .success .payblock { margin: 14px auto 0; max-width: 460px; text-align: left; }
-  .btn.blue2 { background: #fff; color: var(--blue); border: 2px solid var(--blue); text-decoration: none; display: block; text-align: center; box-sizing: border-box; }
+  .btn.blue2, a.btn.blue2:hover, a.btn.blue2:visited { text-decoration: none !important; }
+  .btn.blue2 { background: #fff; color: var(--blue); border: 2px solid var(--blue); display: block; text-align: center; box-sizing: border-box; }
   .btn.blue2[hidden] { display: none; }
   .mailblock { margin: 26px auto 0; max-width: 470px; text-align: left; border-top: 1px solid #dfe6ee; padding-top: 18px; }
   .mailblock p { margin: 0 0 12px; line-height: 1.5; }
@@ -442,6 +443,7 @@
         <button type="button" class="btn blue" id="btn-pdf">Scarica il riepilogo PDF</button>
         <a class="btn blue2" id="btn-necessario" target="_blank" rel="noopener" hidden>🎒 Il necessario da portare al campo</a>
         <button type="button" class="btn secondary" id="btn-another"></button>
+        <button type="button" class="btn secondary" id="btn-ricevuta" hidden>🧾 Carica la ricevuta del pagamento</button>
       </div>
       <p class="small-note" id="success-note"></p>
 
@@ -634,7 +636,7 @@
       notaContanti: 'Per il pagamento in contanti, scriveteci in privato su WhatsApp così organizziamo l\'incontro! 🥰',
       whatsappUrl: ''            // opzionale: es. 'https://wa.me/39XXXXXXXXXX' -> aggiunge un pulsante WhatsApp
     },
-    necessarioUrl: '',           // indirizzo dell'immagine "il necessario da portare al campo" (es. 'necessario.jpg' dentro public/)
+    necessarioUrl: 'necessario.jpg',           // indirizzo dell'immagine "il necessario da portare al campo" (es. 'necessario.jpg' dentro public/)
     testoDocumentiSuccesso: [
       'Per quanto riguarda le copie dei documenti di {nome} {cognome} (carta d\'identità, tessera sanitaria e certificato vaccinale rilasciato dall\'ASL), noi educatori verificheremo quelle già in nostro possesso. Qualora risultassero scadute o mancanti, vi contatteremo direttamente.',
       'Nel caso in cui sia la prima partecipazione al campo ACR di {nome} {cognome}, vi chiederemo di fornire una copia dei documenti sopra indicati. I documenti raccolti sono conservati con cura in un luogo sicuro e utilizzati esclusivamente per le finalità organizzative legate al campo.'
@@ -1205,7 +1207,7 @@
       }
       pay.hidden = false;
     }
-    if (lastReg.pagamento === 'Bonifico') buildReceipt(pay, lastReg.id);
+    $('btn-ricevuta').hidden = lastReg.pagamento !== 'Bonifico';
     var docs = $('success-docs'); docs.textContent = '';
     var db = el('div', 'mb-docs'); db.appendChild(el('h3', '', '🪪 Documenti'));
     CONFIG.testoDocumentiSuccesso.forEach(function (s) {
@@ -1422,6 +1424,7 @@
     }
     function closeDlg() { if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); try { opener.focus(); } catch (e) {} }
     opener.addEventListener('click', openDlg);
+    $('btn-ricevuta').addEventListener('click', openDlg);
     $('rv-close').addEventListener('click', closeDlg);
     dlg.addEventListener('click', function (ev) { if (ev.target === dlg) closeDlg(); });
     refreshReceiptLink();
