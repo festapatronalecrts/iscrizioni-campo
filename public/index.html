@@ -1105,7 +1105,7 @@
       lastReg = Object.assign({}, data, { id: res.id, inviatoIl: new Date() });
       pending = null; setCount(getCount() + 1);
       pushNome(data.nome);
-      if (data.pagamento === 'Bonifico') saveReceiptRef(res.id, data.nome, data.cognome);
+      if (data.pagamento === 'Bonifico') saveReceiptRef(res.id, data.nome, data.cognome, data.n);
       renderSuccess();
     }).catch(function (err) {
       var box = $('review-error');
@@ -1401,26 +1401,23 @@
   var RV_KEY = 'acr_campo_ricevute';
   function readRefs() { try { var a = JSON.parse(localStorage.getItem(RV_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return memRefs; } }
   var memRefs = [];
-  function saveReceiptRef(id, nome, cognome) {
-    var a = readRefs().filter(function (r) { return r.id !== id; }); a.push({ id: id, nome: nome, cognome: cognome }); a = a.slice(-10); memRefs = a;
+  function saveReceiptRef(id, nome, cognome, n) {
+    var a = readRefs().filter(function (r) { return r.id !== id; }); a.push({ id: id, nome: nome, cognome: cognome, n: n || 1 }); a = a.slice(-10); memRefs = a;
     try { localStorage.setItem(RV_KEY, JSON.stringify(a)); } catch (e) {}
     refreshReceiptLink();
   }
   function refreshReceiptLink() { $('open-ricevute').hidden = readRefs().length === 0; }
   (function () {
     var dlg = $('ricevute'), opener = $('open-ricevute');
-    function show(ref) { var box = $('rv-box'); box.textContent = ''; buildReceipt(box, ref.id); }
     function openDlg() {
       var refs = readRefs(); if (!refs.length) return;
+      var ref = refs[refs.length - 1];   // l'ultimo iscritto con bonifico
       var pick = $('rv-pick'); pick.textContent = '';
-      if (refs.length > 1) {
-        var sel = document.createElement('select'); sel.setAttribute('aria-label', 'Per quale ragazzo?');
-        refs.forEach(function (r, i) { var o = document.createElement('option'); o.value = i; o.textContent = r.nome + ' ' + r.cognome + (i === refs.length - 1 ? ' (ultimo iscritto)' : ''); sel.appendChild(o); });
-        sel.value = refs.length - 1;
-        sel.addEventListener('change', function () { show(refs[+sel.value]); });
-        pick.appendChild(el('p', '', 'Per quale ragazzo? (di solito l\'ultimo iscritto)')); pick.appendChild(sel);
-      } else { pick.appendChild(el('p', '', 'Iscrizione di ' + refs[0].nome + ' ' + refs[0].cognome + '.')); }
-      show(refs[refs.length - 1]);
+      pick.appendChild(el('p', '', 'Iscrizione di ' + ref.nome + ' ' + ref.cognome + '.'));
+      var wrap = el('div', 'payblock');
+      renderCard(wrap, payInfo(ref.nome, ref.cognome, ref.n || 1));
+      pick.appendChild(wrap);
+      var box = $('rv-box'); box.textContent = ''; buildReceipt(box, ref.id);
       if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     }
     function closeDlg() { if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); try { opener.focus(); } catch (e) {} }
