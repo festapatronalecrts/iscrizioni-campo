@@ -443,7 +443,7 @@
         <button type="button" class="btn blue" id="btn-pdf">Scarica il riepilogo PDF</button>
         <a class="btn blue2" id="btn-necessario" target="_blank" rel="noopener" hidden>🎒 Il necessario da portare al campo</a>
         <button type="button" class="btn secondary" id="btn-another"></button>
-        <button type="button" class="btn secondary" id="btn-ricevuta" hidden>🧾 Carica la ricevuta del pagamento</button>
+        <button type="button" class="btn blue" id="btn-ricevuta" hidden>🧾 Carica la ricevuta del pagamento</button>
       </div>
       <p class="small-note" id="success-note"></p>
 
@@ -1196,7 +1196,7 @@
     var pay = $('success-pay'); pay.textContent = '';
     if (lastReg.pagamento === 'Bonifico') {
       pay.appendChild(el('h3', '', '💳 Per l\'IBAN'));
-      renderCard(pay, payInfo(lastReg.nome, lastReg.cognome, lastReg.n));
+      pay.appendChild(el('p', 'paynote', 'IBAN, causale e importo del bonifico li trovi premendo «Carica la ricevuta del pagamento» qui sopra (con il tasto Copia su ogni dato).'));
       pay.appendChild(el('p', 'paynote', CONFIG.pagamento.notaBonifico));
       pay.hidden = false;
     } else {
