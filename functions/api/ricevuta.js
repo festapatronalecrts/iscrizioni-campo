@@ -45,11 +45,13 @@ export async function onRequestPost({ request, env }) {
     try { esito = JSON.parse(testo); } catch {}
     if (!res.ok || !esito || !esito.ok) {
       console.error('Apps Script (ricevuta) errore', res.status, testo.slice(0, 300));
-      return json({ ok: false, error: (esito && esito.error === 'iscrizione non trovata') ? 'Iscrizione non trovata' : 'Salvataggio non riuscito' }, 502);
+      // dettaglio tecnico (breve) per capire cosa non va in Apps Script
+      const dettaglio = esito && esito.error ? String(esito.error).slice(0, 200) : 'risposta non valida da Apps Script (HTTP ' + res.status + ')';
+      return json({ ok: false, error: (esito && esito.error === 'iscrizione non trovata') ? 'Iscrizione non trovata' : 'Salvataggio non riuscito', dettaglio }, 502);
     }
   } catch (err) {
     console.error('Errore di rete verso Apps Script (ricevuta)', err);
-    return json({ ok: false, error: 'Salvataggio non riuscito' }, 502);
+    return json({ ok: false, error: 'Salvataggio non riuscito', dettaglio: 'errore di rete verso Apps Script' }, 502);
   }
   return json({ ok: true });
 }
