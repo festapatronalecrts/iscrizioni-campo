@@ -159,7 +159,7 @@
   .stampov svg { width: min(74vw, 290px); height: auto; overflow: visible; }
   .receipt { margin-top: 16px; padding: 14px; border-radius: 12px; background: #f4f7fb; text-align: left; }
   .receipt h4 { margin: 0 0 4px; font-size: .98rem; color: var(--blue-dark); }
-  .receipt p { margin: 0 0 10px; font-size: .9rem; }
+  .receipt p { margin: 0 0 10px; font-size: .9rem; white-space: pre-line; }
   .receipt .rc-status { font-weight: 600; margin: 10px 0 0; }
   .receipt .rc-status.ok { color: #1b7f4b; }
   .receipt .rc-status.ko { color: #b42318; }
@@ -1145,7 +1145,7 @@
   function buildReceipt(container, regId) {
     var box = el('div', 'receipt');
     box.appendChild(el('h4', '', '🧾 Hai già fatto il bonifico?'));
-    box.appendChild(el('p', '', 'Carica qui la ricevuta (foto o PDF). Puoi caricare la ricevuta del bonifico (foto o PDF) anche in un secondo momento: ti basterà riaprire il sito dallo stesso dispositivo e browser e selezionare «Carica la ricevuta del bonifico», in fondo alla pagina, vicino all\'Informativa privacy (a patto di non cancellare la pagina).<br>In caso di iscrizione di più fratelli con un unico bonifico, carica la ricevuta solamente al termine dell\'ultima iscrizione.<br>L\'importo e la causale del bonifico si aggiornano in automatico in base al numero di fratelli iscritti.'));
+    box.appendChild(el('p', '', 'Carica qui la ricevuta (foto o PDF). Puoi caricare la ricevuta del bonifico (foto o PDF) anche in un secondo momento: ti basterà riaprire il sito dallo stesso dispositivo e browser e selezionare «Carica la ricevuta del bonifico», in fondo alla pagina, vicino all\'Informativa privacy (a patto di non cancellare la pagina). In caso di iscrizione di più fratelli con un unico bonifico, carica la ricevuta solamente al termine dell\'ultima iscrizione. L\'importo e la causale del bonifico si aggiornano in automatico in base al numero di fratelli iscritti.'));
     var input = document.createElement('input'); input.type = 'file'; input.accept = 'image/*,application/pdf'; input.hidden = true; input.id = 'ricevuta-file';
     var btn = el('button', 'btn secondary', 'Carica la ricevuta'); btn.type = 'button';
     btn.addEventListener('click', function () { input.click(); });
@@ -1167,7 +1167,7 @@
           .then(function (r) { return r.json().catch(function () { return { ok: false }; }); });
       }).then(function (r) {
         if (r && r.ok) { set('✅ Ricevuta caricata, grazie!', 'ok'); btn.textContent = 'Carica un altro file'; }
-        else { set((r && r.error) || 'Non siamo riusciti a caricare il file. Riprova o consegnala agli educatori.', 'ko'); }
+        else { set(((r && r.error) || 'Non siamo riusciti a caricare il file. Riprova o consegnala agli educatori.') + (r && r.dettaglio ? ' [' + r.dettaglio + ']' : ''), 'ko'); }
       }).catch(function (e) {
         set(e && e.message === 'grande' ? 'Il PDF è troppo grande (massimo 4 MB).' : e && e.message === 'formato' ? 'Formato non supportato: usa una foto (JPG, PNG) o un PDF.' : e && e.message === 'immagine' ? 'Non riesco a leggere questa immagine: prova con JPG, PNG o PDF.' : 'Non siamo riusciti a caricare il file. Riprova o consegnala agli educatori.', 'ko');
       }).then(function () { btn.disabled = false; input.value = ''; });
